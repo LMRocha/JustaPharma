@@ -1,0 +1,14 @@
+{
+  "users": [
+    {
+      "usuario": "dev",
+      "senha": "123456",
+      "primeiro_nome": "Desenvolvedor"
+    },
+    {
+      "usuario": "teste",
+      "senha": "teste",
+      "primeiro_nome": "Teste"
+    }
+  ]
+}
