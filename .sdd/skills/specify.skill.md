@@ -38,5 +38,5 @@ Produzir uma **Spec completa e aprovável**.
     - [ ] Zero impl
 
 ## Saída
-- Arquivo: `.sdd/specs/NNN-slug-spec.md`
+- Arquivo: `.sdd/specs/<<feature_slug>>/NNN-slug-spec.md`
 - Próximo: Gate G1 (aprovação humana → skill `plan`)

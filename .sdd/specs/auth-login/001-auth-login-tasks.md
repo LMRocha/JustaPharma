@@ -10,8 +10,8 @@
 |---|---|
 | ID da Feature | 001 |
 | Título | Autenticação de Usuário e Tela Inicial |
-| Specification de origem | `.sdd/specs/001-auth-login-spec.md` (v1.0) |
-| Plan de origem | `.sdd/specs/001-auth-login-plan.md` (v1.0) |
+| Specification de origem | `.sdd/specs/auth-login/001-auth-login-spec.md` (v1.0) |
+| Plan de origem | `.sdd/specs/auth-login/001-auth-login-plan.md` (v1.0) |
 | Versão das Tasks | 1.0 |
 | Criado em | 2025-01-15T10:00:00-03:00 |
 | Status geral | DRAFT |
@@ -19,8 +19,8 @@
 
 ### Convenção de arquivos e controle de mudanças
 
-- **Versão aprovada (imutável):** `.sdd/specs/001-auth-login-tasks.md`
-- **Versão de execução (mutável):** `.sdd/tasks/001-auth-login-tasks.md`
+- **Versão aprovada (imutável):** `.sdd/specs/auth-login/001-auth-login-tasks.md`
+- **Versão de execução (mutável):** `.sdd/tasks/auth-login/001-auth-login-tasks.md`
 
 Alterações no escopo, critérios ou dependências após aprovação devem ser registradas e submetidas a revisão. Atualizações rotineiras de status/evidências ocorrem na versão de execução.
 
@@ -439,7 +439,7 @@ flowchart TD
 - [ ] `flutter analyze` sem erros em todo projeto.
 - [ ] Cobertura de linhas ≥ 80% nos 5 arquivos novos principais.
 - [ ] Validação visual aprovada por PO/Designer (tema, cores, arredondamento, ícone).
-- [ ] Documentação/evidências registradas na versão executável (`.sdd/tasks/...`).
+- [ ] Documentação/evidências registradas na versão executável (`.sdd/tasks/auth-login/...`).
 - [ ] Aprovação Gate G3 obtida.
 
 ---
@@ -472,7 +472,7 @@ flowchart TD
 | `BLOCKED` | Impedimento identificado (ver BLK-XX) |
 | `DONE` | Critérios de conclusão atendidos + evidências registradas |
 
-Atualizar status na versão executável (`.sdd/tasks/001-auth-login-tasks.md`) conforme progresso observado. Não marcar `DONE` sem evidências.
+Atualizar status na versão executável (`.sdd/tasks/auth-login/001-auth-login-tasks.md`) conforme progresso observado. Não marcar `DONE` sem evidências.
 
 ---
 

@@ -10,7 +10,7 @@
 |---|---|
 | ID da Feature | 001 |
 | Título | Autenticação de Usuário e Tela Inicial |
-| Specification de origem | `.sdd/specs/001-auth-login-spec.md` |
+| Specification de origem | `.sdd/specs/auth-login/001-auth-login-spec.md` |
 | Versão do Plan | 1.0 |
 | Status | Draft |
 | Responsável pela revisão | Tech Lead / Arquiteto |
