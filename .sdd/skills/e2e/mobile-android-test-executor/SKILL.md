@@ -2,6 +2,11 @@
 name: "mobile-android-test-executor"
 description: "Executa os testes E2E da aplicação mobile android conforme os casos de teste no input"
 version: "1.0.0"
+tags:
+  - execucao
+  - testes
+mcp:
+  - patrol-mcp
 ---
 
 # Skill: Executor de testes mobile - Android
@@ -15,35 +20,38 @@ O objetivo dessa skill é coordenar a execução de testes E2E em uma aplicaçã
 ### Pré - Condições
 - O usuário informou o id do dispositivo? Se sim, este dispositivo está disponível?
 - Carregar em memória os *arquivos de referência*: ``.sdd\skills\e2e\mobile-android-test-executor\references\.*``
-- Carregar em memória todos os *tempaltes*: ``.sdd\skills\e2e\mobile-android-test-executor\templates\.*``
-- Diretório input contem casos de teste ``.sdd/skills/e2e/mobile-android-test-executor/input/casos-de-testes/<<feature_slug>>/CTNNN-.*.md`` contem ao menos um arquivo de caso de teste
-- Patrol MCP instalado e dependencias
+- Carregar em memória todos os *arquivos de templates*: ``.sdd\skills\e2e\mobile-android-test-executor\templates\.*``
+- Diretório input contém ao menos um *arquivo de casos de teste* ``.sdd/skills/e2e/mobile-android-test-executor/input/casos-de-testes/CT-.*.md``
+- Patrol MCP instalado e suas respectivas dependencias
     - Executar o comando ``patrol doctor`` com sucesso
     - Validar se o MCP está conectado
 
 ### Planejamento
-- Carregar em memória todos os casos de teste
 - Elaborar um planejamento técnico de execução de testes *E2E*
   - Baseado nos arquivos de referencia
   - Baseado no toolset do MCP
-  - Etapa da execução:
-    - Baseado na quantidade de casos de teste
-      - Execução sequencial (um caso de teste por vez)
-    - Baseado na estrutura do caso de teste. Ordem de execução
-      1. Execução das pré condições **Contexto (Pré-condições globais)**
-      2. Execução dos cenarios (Cenario 1, Cenario 2 ... Cenario N)
-        2.1 - Validação a cada passo **Então** dentro do cenário, sempre evidenciando com screenshot
+  - Etapa da execução dos testes:
+    - Ler um *arquivo de casos de teste* por vez
+      - Para cada arquivo lido executar a sequencia:
+          1. Executar / validar a pré condição, **Contexto (Pré-condições globais)**, caso haja
+          2. Executar os cenários um por vez (Cenario 1, Cenario 2 ... Cenario N)
+            2.1 - Validação a cada passo **Então** dentro do cenário, sempre evidenciando com screenshot
       
     ```mermaid
       flowchart LR
-          inicio([Inicio]) --> init_app["Inicialize o apk"] 
+          inicio([Inicio]) --> file_read["Lê o arquivo de casos de tste"] 
+          file_read --> init_app["Inicialize o apk"] 
           init_app --> execucao_ct
 
           subgraph execucao_ct ["Fluxo de execução - Casos de Teste"]
-              pre_condicao["<b>Contexto:</b><br/> Executa e valida as pré condições"] --> execucao["<b>Cenário:</b><br/>Executa o cenário, validando cada passos <b>Então</b>.<br/>Evidencia cada validação com screenshot"]
+              inicioCenario(["Inicio"]) -->  pre_condicao["<b>Contexto:</b><br/> Executa e valida as pré condições"]
+              pre_condicao --> execucao["<b>Cenário:</b><br/>Executa o cenário, validando cada passos <b>Então</b>.<br/>Evidencia cada validação com screenshot"]
+              execucao --> next_cenario{"Existe próximo cenário?"}
+              next_cenario -- Sim --> execucao
+              next_cenario -- Não --> fimCenario(["Fim"])
           end
 
-          execucao_ct --> next_caso_test{"Próximo caso de teste existe?"}
+          execucao_ct --> next_caso_test{"Próximo arquivo de caso de teste existe?"}
           next_caso_test -- Sim --> restart_app["Reinicia o app"]
           restart_app --> execucao_ct
           next_caso_test -- Não --> fecha_app["Fecha o app"]

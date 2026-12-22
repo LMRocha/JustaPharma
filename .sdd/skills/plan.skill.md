@@ -33,13 +33,13 @@ Produzir os **Casos de Testes** em `.sdd\skills\e2e\mobile-android-test-executor
 7. Seção 6: Estratégia de Testes (por camada, mapeando CAs)
 8. Seção 7: Criação dos Casos de Testes
     8.1 - Ler a Spec aprovada
-    8.2 - Identificar os cenários baseado nas `RF`
-    8.3 - Para cada cenário identificado gerar um arquivo seguindo rigorosamente o template `.sdd\examples\001-example-ct-bdd.md`
-    8.4 - Auto-validar: [ ] Escopo da ``RF`` condiz com os arquivos de cenário criados; [ ] Foi gerado um arquivo para cada cenário identificado
+    8.2 - Identificar os cenários de teste baseado nas `RF`
+    8.3 - Gerar um arquivo de casos de testes rigorosamente o template `.sdd\examples\001-example-ct-feature.md`
+    8.4 - Auto-validar: [ ] Escopo da ``RF`` condiz com os cenários identificados; [ ] Arquivo foi gerado na nomeclatura e extensão correta
 9. Seção 7: Checklist Gate G2
 10. Auto-validar: [ ] Arquitetura [ ] Dados [ ] Contratos [ ] Trade-offs [ ] Riscos [ ] Testes↔CAs [ ] Zero código
 
 ## Saída
 - Arquivo *Plann*: `.sdd/specs/<<feature_slug>>/NNN-slug-plan.md`
-- Arquivo *CT*:  `.sdd\skills\e2e\mobile-android-test-executor\input\casos-de-testes\<<feature_slug>>.md`
+- Arquivo *CT*:  `.sdd\skills\e2e\mobile-android-test-executor\input\casos-de-testes\CT-<<feature_slug>>.md`
 - Próximo: Gate G2 (aprovação humana → skill `tasks`)

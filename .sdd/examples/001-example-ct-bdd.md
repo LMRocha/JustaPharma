@@ -22,6 +22,18 @@
 
 ---
 
+## Cenário 1: [Título claro e objetivo do fluxo negativo]
+**Tags:** `@negativo` `@regressao`
+
+* **Dado** que [estado inicial ou pré-condição específica]
+* **E** [condição adicional]
+* **Quando** [ação principal executada pelo usuário ou sistema]
+* **E** [ação complementar, se necessário]
+* **Então** [resultado esperado verificável]
+* **E** [outro efeito colateral ou validação esperada]
+
+---
+
 ## Esquema do Cenário: [Título do cenário parametrizado]
 **Tags:** `@dados`
 
