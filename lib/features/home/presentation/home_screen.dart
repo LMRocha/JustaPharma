@@ -31,6 +31,7 @@ class HomeScreen extends StatelessWidget {
               const SizedBox(height: 16),
               Text(
                 'Bem-vindo, $primeiroNome!',
+                key: const Key('home_greeting_text'),
                 textAlign: TextAlign.center,
                 style: theme.textTheme.headlineMedium?.copyWith(
                   fontWeight: FontWeight.w600,
@@ -48,6 +49,7 @@ class HomeScreen extends StatelessWidget {
 
               // Botão Ler código de barras
               ElevatedButton.icon(
+                key: const Key('home_barcode_button'),
                 icon: const Icon(Icons.qr_code_scanner, size: 28),
                 label: const Text('Ler código de barras'),
                 onPressed: () {

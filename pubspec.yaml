@@ -13,6 +13,7 @@ dependencies:
   go_router: ^14.2.0
   json_annotation: ^4.9.0
 
+dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_driver:
@@ -21,17 +22,10 @@ dependencies:
   json_serializable: ^6.8.0
   build_runner: ^2.4.11
   mocktail: ^1.0.4
-
-patrol:
-  app_name: justapharma
-  android:
-    package_name: com.justapharma.justapharma
+  flutter_probe_agent: 0.35.0
 
 flutter:
   uses-material-design: true
   assets:
     - assets/users.json
-    - assets/icons/
-dev_dependencies:
-  patrol: ^4.12.0
-  patrol_mcp: ^0.2.2
+    #- assets/icons/

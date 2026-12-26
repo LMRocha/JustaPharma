@@ -106,6 +106,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                   const SizedBox(height: 32),
 
                   TextFormField(
+                    key: const Key('login_usuario_field'),
                     controller: _usuarioController,
                     decoration: const InputDecoration(
                       labelText: 'Usuário',
@@ -123,12 +124,14 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                   const SizedBox(height: 16),
 
                   TextFormField(
+                    key: const Key('login_senha_field'),
                     controller: _senhaController,
                     decoration: InputDecoration(
                       labelText: 'Senha',
                       hintText: 'Digite sua senha',
                       prefixIcon: const Icon(Icons.lock_outline),
                       suffixIcon: IconButton(
+                        key: const Key('login_toggle_senha_button'),
                         icon: Icon(
                           _obscureSenha ? Icons.visibility_off : Icons.visibility,
                         ),
@@ -150,6 +153,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                   const SizedBox(height: 24),
 
                   ElevatedButton(
+                    key: const Key('login_submit_button'),
                     onPressed: isLoading ? null : _submit,
                     child: isLoading
                         ? const SizedBox(
@@ -162,6 +166,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                   const SizedBox(height: 16),
 
                   TextButton(
+                    key: const Key('login_esqueci_senha_button'),
                     onPressed: () {
                       debugPrint('Esqueci minha senha - clicado');
                     },

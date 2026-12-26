@@ -6,7 +6,7 @@ tags:
   - execucao
   - testes
 mcp:
-  - patrol-mcp
+  - flutter-probe
 ---
 
 # Skill: Executor de testes mobile - Android
@@ -22,14 +22,10 @@ O objetivo dessa skill é coordenar a execução de testes E2E em uma aplicaçã
 - Carregar em memória os *arquivos de referência*: ``.sdd\skills\e2e\mobile-android-test-executor\references\.*``
 - Carregar em memória todos os *arquivos de templates*: ``.sdd\skills\e2e\mobile-android-test-executor\templates\.*``
 - Diretório input contém ao menos um *arquivo de casos de teste* ``.sdd/skills/e2e/mobile-android-test-executor/input/casos-de-testes/CT-.*.md``
-- Patrol MCP instalado e suas respectivas dependencias
-    - Executar o comando ``patrol doctor`` com sucesso
-    - Validar se o MCP está conectado
 
 ### Planejamento
 - Elaborar um planejamento técnico de execução de testes *E2E*
   - Baseado nos arquivos de referencia
-  - Baseado no toolset do MCP
   - Etapa da execução dos testes:
     - Ler um *arquivo de casos de teste* por vez
       - Para cada arquivo lido executar a sequencia:
@@ -47,7 +43,8 @@ O objetivo dessa skill é coordenar a execução de testes E2E em uma aplicaçã
               inicioCenario(["Inicio"]) -->  pre_condicao["<b>Contexto:</b><br/> Executa e valida as pré condições"]
               pre_condicao --> execucao["<b>Cenário:</b><br/>Executa o cenário, validando cada passos <b>Então</b>.<br/>Evidencia cada validação com screenshot"]
               execucao --> next_cenario{"Existe próximo cenário?"}
-              next_cenario -- Sim --> execucao
+              next_cenario -- Sim --> resta_app["Reinicia o aplicativo"]
+              resta_app --> execucao
               next_cenario -- Não --> fimCenario(["Fim"])
           end
 
@@ -62,5 +59,5 @@ O objetivo dessa skill é coordenar a execução de testes E2E em uma aplicaçã
 
 ### Execução
 - Ler o arquivo de planejamento ``.sdd\skills\e2e\mobile-android-test-executor\output\test-plan\<<feature_slug>>\test-planNNN-<slug>.md``
-- Executar os testes E2E conforme o planejamento elaborado utilizando o *Patrol MCP*
+- Executar os testes E2E utilizando o **MCP** conforme o planejamento elaborado
 - Gerar o relatório final dos testes em ``.sdd\skills\e2e\mobile-android-test-executor\output\test-report\<<feature_slug>>\test-reportNNN-<slug>.md``
